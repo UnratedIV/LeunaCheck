@@ -1,19 +1,25 @@
-# --- EINGABE ---
 print("=== LeunaCheck; Wartungsprotokoll ===")
-anlage = input("Welche Anlage wurde geprueft? ")
-druck = float(input("Gemessener Betriebsdruck in bar: "))
-pruefer = input("Name des Pruefers: ")
+while True:
+    # --- EINGABE ---
 
-# --- VERARBEITUNG ---
-if druck > 8.0:
-    status = "KRITISCHER ALARM - Anlage sofort abschalten!"
-elif druck >= 6.0:
-        status = "WARNUNG - Betriebsdruck erhoet!"
-else:
-            status = "OK - Normalbetrieb"
-protokoll_text = f"Pruefbericht: {anlage} | Druck: {druck} bar | Status: {status} | Geprueft von: {pruefer}"
+    anlage = input("Welche Anlage wurde geprueft? ")
+    druck = float(input("Gemessener Betriebsdruck in bar: "))
+    pruefer = input("Name des Pruefers: ")
 
-# --- AUSGABE ---
-print("---------------------------------------------------------------------------------")
-print(protokoll_text)
-print("Eintrag erfolgreich erfasst.")
+    # --- VERARBEITUNG ---
+    if druck > 8.0:
+        status = "KRITISCHER ALARM - Anlage sofort abschalten!"
+    elif druck >= 6.0:
+            status = "WARNUNG - Betriebsdruck erhoet!"
+    else:
+                status = "OK - Normalbetrieb"
+    protokoll_text = f"Pruefbericht: {anlage} | Druck: {druck} bar | Status: {status} | Geprueft von: {pruefer}"
+
+    # --- AUSGABE ---
+    print("---------------------------------------------------------------------------------")
+    print(protokoll_text)
+    print("Eintrag erfolgreich erfasst.")
+    weiter = input("\nNoch eine Anlage pruefen? (j/n): ")
+    if weiter == "n":
+        print("Schicht beendet. Programm wird geschlossen.")
+        break
