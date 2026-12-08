@@ -3,7 +3,13 @@ while True:
     # --- EINGABE ---
 
     anlage = input("Welche Anlage wurde geprueft? ")
-    druck = float(input("Gemessener Betriebsdruck in bar: "))
+    while True:
+        try:
+            druck = float(input("Gemessener Betriebsdruck in bar: "))
+            break
+        except ValueError:
+            print("Fehler: Bitte nur eine gueltige Zahl eingeben (z. B. 4.5)!")
+
     pruefer = input("Name des Pruefers: ")
 
     # --- VERARBEITUNG ---
