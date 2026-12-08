@@ -19,6 +19,12 @@ while True:
     print("---------------------------------------------------------------------------------")
     print(protokoll_text)
     print("Eintrag erfolgreich erfasst.")
+
+    # --- SPEICHERN IN DATEI ---
+    with open("protokoll.txt", "a", encoding="utf-8") as datei:
+        datei.write(protokoll_text + "\n")
+
+    # --- SCHLEIFEN-ABFRAGE ---
     weiter = input("\nNoch eine Anlage pruefen? (j/n): ")
     if weiter == "n":
         print("Schicht beendet. Programm wird geschlossen.")
