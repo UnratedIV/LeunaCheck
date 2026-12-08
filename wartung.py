@@ -1,24 +1,35 @@
+def druck_einlesen():
+    while True:
+        try:
+            return float(input("Gemessener Betriebsdruck in bar: "))
+        except ValueError:
+                print("Fehler: Bitte nur eine gueltige Zahl eingeben (z. B. 4.5)!")
+
+
+def druck_bewerten(druck):
+    if druck > 8.0:
+        return "KRITISCHER ALARM - Anlage sofort abschalten!"
+    elif druck >=6.0:
+        return "WARNUNG _ Betriebsdruck erhoet!"
+    else:
+        return "OK - Normalbetrieb"
+
+
+def protokoll_speichern(text):
+    with open("protokoll.txt", "a", encoding="utf-8") as datei:
+        datei.write(text + "\n")
+
+
 print("=== LeunaCheck; Wartungsprotokoll ===")
 while True:
     # --- EINGABE ---
 
     anlage = input("Welche Anlage wurde geprueft? ")
-    while True:
-        try:
-            druck = float(input("Gemessener Betriebsdruck in bar: "))
-            break
-        except ValueError:
-            print("Fehler: Bitte nur eine gueltige Zahl eingeben (z. B. 4.5)!")
-
+    druck = druck_einlesen()
     pruefer = input("Name des Pruefers: ")
 
     # --- VERARBEITUNG ---
-    if druck > 8.0:
-        status = "KRITISCHER ALARM - Anlage sofort abschalten!"
-    elif druck >= 6.0:
-            status = "WARNUNG - Betriebsdruck erhoet!"
-    else:
-                status = "OK - Normalbetrieb"
+    status = druck_bewerten(druck)
     protokoll_text = f"Pruefbericht: {anlage} | Druck: {druck} bar | Status: {status} | Geprueft von: {pruefer}"
 
     # --- AUSGABE ---
@@ -27,8 +38,7 @@ while True:
     print("Eintrag erfolgreich erfasst.")
 
     # --- SPEICHERN IN DATEI ---
-    with open("protokoll.txt", "a", encoding="utf-8") as datei:
-        datei.write(protokoll_text + "\n")
+    protokoll_speichern(protokoll_text)
 
     # --- SCHLEIFEN-ABFRAGE ---
     weiter = input("\nNoch eine Anlage pruefen? (j/n): ")

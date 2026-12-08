@@ -1,3 +1,4 @@
 Pruefbericht: Pumpe 03 | Druck: 5.5 bar | Status: OK - Normalbetrieb | Geprueft von: Lucas
 Pruefbericht: Kessel 04 | Druck: 7.5 bar | Status: WARNUNG - Betriebsdruck erhoet! | Geprueft von: Lucas
 Pruefbericht: Pumpe 02 | Druck: 4.5 bar | Status: OK - Normalbetrieb | Geprueft von: Lucas
+Pruefbericht: Pumpe 05 | Druck: 8.5 bar | Status: KRITISCHER ALARM - Anlage sofort abschalten! | Geprueft von: Lucas
